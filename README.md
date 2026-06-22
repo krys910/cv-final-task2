@@ -145,41 +145,6 @@ hw3-2/
 
 ---
 
-## 实验报告撰写要点
-
-1. **训练收敛对比**: 对比 Base vs Joint 的 `train/l1_loss` 和 `val/l1_loss` 曲线
-2. **Zero-shot 结果**: 引用 `outputs/eval_env_d/zero_shot_results.json`
-3. **Action Chunking 分析**: 讨论视觉分布偏移 (Visual Distribution Shift) 下，联合训练是否通过更多场景多样性提升泛化
-4. **图表**: 必须包含 WandB 导出的 Loss 曲线和验证集指标曲线
-
-详细模板见 [report/EXPERIMENT_REPORT.md](report/EXPERIMENT_REPORT.md)。
-
----
-
-## 作业提交
-
-完整实验报告、图表与提交步骤：
-
-| 文件 | 说明 |
-|------|------|
-| [report/EXPERIMENT_REPORT.md](report/EXPERIMENT_REPORT.md) | **正式实验报告**（导出 PDF 提交） |
-| [report/figures/](report/figures/) | WandB 训练/验证曲线、Zero-shot 对比图 |
-| [SUBMISSION.md](SUBMISSION.md) | 提交清单（GitHub + 云盘权重） |
-
-```bash
-# 打包模型权重上传云盘
-bash scripts/package_weights.sh
-```
-
-**实验结果摘要**:
-
-| 模型 | Val L1 Loss | Zero-shot L1 (Env D) |
-|------|-------------|----------------------|
-| Base (B only) | 0.423 | 0.615 |
-| Joint (A+B+C) | 0.433 | **0.488** (↓20.7%) |
-
----
-
 ## 常见问题
 
 **Q: 数据集格式报错 (v2.1)?**  
