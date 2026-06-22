@@ -1,0 +1,11 @@
+lerobot>=0.4.4
+torch>=2.5.0
+torchvision>=0.20.0
+huggingface_hub>=0.35.0
+hf_transfer>=0.1.9
+wandb>=0.24.0
+matplotlib>=3.8.0
+pandas>=2.0.0
+pyarrow>=24.0.0
+tqdm>=4.66.0
+accelerate>=1.0.0

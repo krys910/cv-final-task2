@@ -1,0 +1,11 @@
+data/
+outputs/
+wandb/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+.venv/
+venv/
+*.log
+submissions/

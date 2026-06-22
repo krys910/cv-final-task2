@@ -1,0 +1,35 @@
+# ACT 跨环境泛化实验 — 两阶段训练共享超参数
+# 基础模型 (B) 与联合模型 (A+B+C) 必须使用完全相同的配置
+
+policy:
+  type: act
+  chunk_size: 10
+  n_action_steps: 10
+  use_vae: true
+  kl_weight: 10.0
+  dim_model: 512
+  n_heads: 8
+  n_encoder_layers: 4
+  n_decoder_layers: 1
+  vision_backbone: resnet18
+  pretrained_backbone_weights: ResNet18_Weights.IMAGENET1K_V1
+
+training:
+  batch_size: 8
+  steps: 50000
+  num_workers: 4
+  seed: 1000
+  val_ratio: 0.1          # 从训练环境中划分 10% episode 作为验证集
+  log_freq: 100
+  val_freq: 2000
+  save_freq: 10000
+  grad_clip_norm: 10.0
+
+wandb:
+  enable: true
+  project: calvin-act-cross-env
+  entity: null            # 可设为你的 WandB 用户名
+
+dataset:
+  hf_repo: xiaoma26/calvin-lerobot
+  video_backend: pyav
